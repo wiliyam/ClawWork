@@ -55,10 +55,10 @@ export function TaskList({ onSelect }: TaskListProps) {
   });
 
   return (
-    <nav className="py-2" role="navigation" aria-label={t('tasks.navigationLabel')}>
+    <nav className="py-1" role="navigation" aria-label={t('tasks.navigationLabel')}>
       {groupedTasks.map((group) => (
         <div key={group.label}>
-          <div className="px-4 py-1.5">
+          <div className="px-5 py-2">
             <span className="type-meta" style={{ color: 'var(--text-muted)' }}>
               {group.label}
             </span>
@@ -76,9 +76,12 @@ export function TaskList({ onSelect }: TaskListProps) {
                 }}
                 aria-label={task.title || t('tasks.newTask')}
                 aria-current={isActive ? 'true' : undefined}
-                className="flex w-full items-center gap-2 rounded-xl px-3 py-3 text-left transition-colors"
+                className="flex w-full items-center gap-2.5 rounded-xl px-4 py-3 text-left transition-all duration-150 active:scale-[0.98]"
                 style={{
-                  backgroundColor: isActive ? 'var(--bg-hover)' : 'transparent',
+                  backgroundColor: isActive ? 'var(--state-selected)' : 'transparent',
+                  marginLeft: 4,
+                  marginRight: 4,
+                  width: 'calc(100% - 8px)',
                 }}
               >
                 <span
@@ -92,8 +95,11 @@ export function TaskList({ onSelect }: TaskListProps) {
                 </span>
                 {isUnread && (
                   <div
-                    className="h-1.5 w-1.5 rounded-full"
-                    style={{ backgroundColor: 'var(--accent)' }}
+                    className="h-2 w-2 shrink-0 rounded-full"
+                    style={{
+                      backgroundColor: 'var(--accent)',
+                      boxShadow: '0 0 4px var(--accent)',
+                    }}
                     aria-hidden="true"
                   />
                 )}
@@ -103,7 +109,7 @@ export function TaskList({ onSelect }: TaskListProps) {
         </div>
       ))}
       {tasks.length === 0 && (
-        <div className="px-4 py-8 text-center">
+        <div className="px-4 py-12 text-center">
           <p className="type-support" style={{ color: 'var(--text-muted)' }}>
             {t('tasks.empty')}
           </p>

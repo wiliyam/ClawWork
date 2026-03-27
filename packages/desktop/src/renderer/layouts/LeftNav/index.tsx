@@ -480,7 +480,7 @@ export default function LeftNav() {
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             placeholder={t('leftNav.searchTasks')}
-            className="w-full h-[var(--density-control-height)] pl-9 pr-3 rounded-md bg-[var(--bg-primary)] border border-[var(--border)] text-[var(--text-primary)] placeholder:text-[var(--text-muted)] outline-none focus:ring-2 focus:ring-[var(--ring-accent)] focus:border-transparent transition-all"
+            className="w-full h-[var(--density-control-height)] pl-9 pr-3 rounded-lg bg-[var(--bg-primary)] border border-[var(--border)] text-[var(--text-primary)] placeholder:text-[var(--text-muted)] outline-none focus:ring-2 focus:ring-[var(--ring-accent)] focus:border-transparent focus:shadow-[var(--shadow-accent-glow)] transition-all duration-200"
           />
         </div>
       </div>
@@ -563,7 +563,7 @@ export default function LeftNav() {
         />
       </div>
 
-      <div className="flex-shrink-0 px-4 py-2 border-t border-[var(--border)]">
+      <div className="flex-shrink-0 px-4 py-2 border-t border-[var(--border-subtle)]">
         <div className="flex items-center">
           <IconButton
             icon={Archive}

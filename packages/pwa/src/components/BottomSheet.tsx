@@ -3,7 +3,7 @@ import { createPortal } from 'react-dom';
 import { AnimatePresence, m, useDragControls } from 'framer-motion';
 import { useOverlay } from '../hooks/useOverlay';
 
-const SPRING = { type: 'spring' as const, damping: 25, stiffness: 300 };
+const SPRING = { type: 'spring' as const, damping: 28, stiffness: 320 };
 const INSTANT = { duration: 0 };
 const DRAG_DISMISS_OFFSET = 100;
 const DRAG_DISMISS_VELOCITY = 500;
@@ -59,19 +59,28 @@ export function BottomSheet({
             dragControls={dragControls}
             dragListener={false}
             dragConstraints={{ top: 0 }}
-            dragElastic={{ top: 0, bottom: 0.3 }}
+            dragElastic={{ top: 0, bottom: 0.25 }}
             onDragEnd={(_e, info) => {
               if (info.offset.y > DRAG_DISMISS_OFFSET || info.velocity.y > DRAG_DISMISS_VELOCITY) onClose();
             }}
-            className="fixed inset-x-0 bottom-0 z-50 flex flex-col rounded-t-2xl outline-none"
-            style={{ backgroundColor: 'var(--bg-secondary)', maxHeight }}
+            className="fixed inset-x-0 bottom-0 z-50 flex flex-col rounded-t-[20px] outline-none"
+            style={{
+              backgroundColor: 'var(--bg-secondary)',
+              maxHeight,
+              boxShadow: 'var(--shadow-dialog)',
+              borderTop: '1px solid var(--border-luminous)',
+            }}
           >
+            {/* Premium drag handle */}
             <div
-              className="flex justify-center pt-2 pb-1"
+              className="flex justify-center pt-2.5 pb-1"
               onPointerDown={(e) => dragControls.start(e)}
               style={{ touchAction: 'none' }}
             >
-              <div className="h-1 w-9 rounded-full" style={{ backgroundColor: 'var(--text-muted)', opacity: 0.4 }} />
+              <div
+                className="h-[5px] w-10 rounded-full"
+                style={{ backgroundColor: 'var(--text-muted)', opacity: 0.3 }}
+              />
             </div>
             {children}
             <div className="safe-area-bottom" />

@@ -26,8 +26,8 @@ export function ChatMessage({ message }: ChatMessageProps) {
       <div
         role="article"
         aria-label={t('chat.systemMessage')}
-        className="mb-3 flex items-start gap-2 rounded-lg px-3 py-2"
-        style={{ backgroundColor: 'var(--bg-tertiary)', opacity: 0.7 }}
+        className="mb-3 flex items-start gap-2 rounded-xl px-3.5 py-2.5"
+        style={{ backgroundColor: 'var(--bg-tertiary)', border: '1px solid var(--border-subtle)' }}
       >
         <AlertCircle size={14} className="mt-0.5 shrink-0" style={{ color: 'var(--warning)' }} aria-hidden="true" />
         <span className="type-support" style={{ color: 'var(--text-secondary)' }}>
@@ -42,7 +42,10 @@ export function ChatMessage({ message }: ChatMessageProps) {
   if (isUser) {
     return (
       <div role="article" aria-label={t('chat.userMessage')} className="mb-4 flex justify-end">
-        <div className="rounded-2xl px-4 py-2.5" style={{ backgroundColor: 'var(--user-bubble-bg)', maxWidth: '85%' }}>
+        <div
+          className="rounded-[20px] rounded-br-md px-4 py-2.5"
+          style={{ backgroundColor: 'var(--user-bubble-bg)', maxWidth: '85%' }}
+        >
           <p className="whitespace-pre-wrap type-body" style={{ color: 'var(--text-primary)' }}>
             {message.content}
           </p>
@@ -52,7 +55,7 @@ export function ChatMessage({ message }: ChatMessageProps) {
   }
 
   return (
-    <div role="article" aria-label={t('chat.assistantMessage')} className="mb-4">
+    <div role="article" aria-label={t('chat.assistantMessage')} className="mb-5">
       {message.content && (
         <div className="prose-chat type-body">
           <Suspense fallback={<MarkdownFallback content={message.content} />}>
@@ -62,7 +65,7 @@ export function ChatMessage({ message }: ChatMessageProps) {
       )}
 
       {message.toolCalls.length > 0 && (
-        <div className="mt-2 space-y-1">
+        <div className="mt-2.5 space-y-1.5">
           {message.toolCalls.map((toolCall) => (
             <ToolCallCard key={toolCall.id} toolCall={toolCall} />
           ))}

@@ -217,7 +217,10 @@ export default function App() {
         <motion.aside
           animate={{ width: leftNavCollapsed ? 52 : leftNavWidth }}
           transition={{ duration: motionDuration.moderate, ease: motionEase.standard }}
-          className={cn('flex-shrink-0 border-r border-[var(--border)] bg-[var(--bg-secondary)] overflow-hidden')}
+          className={cn(
+            'flex-shrink-0 overflow-hidden',
+            'border-r border-[var(--border-subtle)] bg-[var(--bg-secondary)]',
+          )}
           style={{ minWidth: leftNavCollapsed ? 52 : 180 }}
         >
           <LeftNav />
@@ -225,7 +228,7 @@ export default function App() {
 
         {!leftNavCollapsed && (
           <div
-            className="w-1.5 flex-shrink-0 cursor-col-resize hover:bg-[var(--accent)]/20 transition-colors z-10"
+            className="w-1 flex-shrink-0 cursor-col-resize transition-colors duration-200 z-10 hover:bg-[var(--accent)]/15 active:bg-[var(--accent)]/25"
             onMouseDown={(e) => startPanelDrag(e, leftNavWidth, setLeftNavWidth, 1)}
           />
         )}
@@ -242,7 +245,7 @@ export default function App() {
           {rightPanelOpen && !settingsOpen && mainView === 'chat' && (
             <>
               <div
-                className="w-1.5 flex-shrink-0 cursor-col-resize hover:bg-[var(--accent)]/20 transition-colors z-10"
+                className="w-1 flex-shrink-0 cursor-col-resize transition-colors duration-200 z-10 hover:bg-[var(--accent)]/15 active:bg-[var(--accent)]/25"
                 onMouseDown={(e) => startPanelDrag(e, rightPanelWidth, setRightPanelWidth, -1)}
               />
               <motion.aside
@@ -250,7 +253,10 @@ export default function App() {
                 animate={{ width: rightPanelWidth, opacity: 1 }}
                 exit={{ width: 0, opacity: 0 }}
                 transition={{ duration: motionDuration.moderate, ease: motionEase.standard }}
-                className={cn('flex-shrink-0 border-l border-[var(--border)] bg-[var(--bg-secondary)] overflow-hidden')}
+                className={cn(
+                  'flex-shrink-0 overflow-hidden',
+                  'border-l border-[var(--border-subtle)] bg-[var(--bg-secondary)]',
+                )}
               >
                 <RightPanel />
               </motion.aside>
@@ -262,9 +268,11 @@ export default function App() {
           position="bottom-right"
           toastOptions={{
             style: {
-              background: 'var(--bg-elevated)',
-              border: '1px solid var(--border)',
+              background: 'var(--surface-elevated-bg)',
+              border: '1px solid var(--border-luminous)',
               color: 'var(--text-primary)',
+              boxShadow: 'var(--shadow-floating)',
+              backdropFilter: 'blur(12px)',
             },
           }}
         />

@@ -84,19 +84,24 @@ export function ChatInput({ taskId }: ChatInputProps) {
     }
   };
 
+  const canSend = text.trim() && connected;
+
   return (
     <div className="safe-area-bottom px-3 py-2" style={{ backgroundColor: 'var(--bg-primary)' }}>
       <div
-        className="flex items-end gap-2 rounded-[22px] px-2 py-1.5"
-        style={{ backgroundColor: 'var(--input-bar-bg)' }}
+        className="flex items-end gap-1.5 rounded-[24px] px-1.5 py-1.5 transition-shadow duration-200"
+        style={{
+          backgroundColor: 'var(--input-bar-bg)',
+          border: '1px solid var(--border-subtle)',
+        }}
       >
         <button
           onClick={handleNewTask}
           aria-label={t('drawer.newTaskButton')}
-          className="flex shrink-0 items-center justify-center rounded-full transition-colors"
-          style={{ color: 'var(--text-secondary)', width: 32, height: 32 }}
+          className="flex shrink-0 items-center justify-center rounded-full transition-all duration-150 active:scale-90"
+          style={{ color: 'var(--text-muted)', width: 34, height: 34 }}
         >
-          <Plus size={18} />
+          <Plus size={18} strokeWidth={2} />
         </button>
         <textarea
           ref={textareaRef}
@@ -108,27 +113,38 @@ export function ChatInput({ taskId }: ChatInputProps) {
           disabled={!connected}
           rows={1}
           aria-label={t('chat.inputPlaceholder')}
-          className="type-body flex-1 resize-none bg-transparent py-1 outline-none"
-          style={{ color: 'var(--text-primary)', minHeight: 32 }}
+          className="type-body flex-1 resize-none bg-transparent py-1.5 outline-none placeholder:transition-colors placeholder:duration-200"
+          style={{ color: 'var(--text-primary)', minHeight: 34 }}
         />
         {isStreaming ? (
           <button
             onClick={handleAbort}
             aria-label={t('chat.abortButton')}
-            className="flex shrink-0 items-center justify-center rounded-full transition-colors"
-            style={{ backgroundColor: 'var(--danger-bg)', color: 'var(--danger)', width: 32, height: 32 }}
+            className="flex shrink-0 items-center justify-center rounded-full transition-all duration-200 active:scale-90"
+            style={{
+              backgroundColor: 'var(--danger-bg)',
+              color: 'var(--danger)',
+              width: 34,
+              height: 34,
+            }}
           >
-            <Square size={14} />
+            <Square size={13} fill="currentColor" />
           </button>
         ) : (
           <button
             onClick={handleSend}
-            disabled={!text.trim() || !connected}
+            disabled={!canSend}
             aria-label={t('chat.sendButton')}
-            className="flex shrink-0 items-center justify-center rounded-full transition-colors disabled:opacity-30"
-            style={{ backgroundColor: 'var(--accent)', color: 'var(--accent-foreground)', width: 32, height: 32 }}
+            className="flex shrink-0 items-center justify-center rounded-full transition-all duration-200 active:scale-90"
+            style={{
+              backgroundColor: canSend ? 'var(--accent)' : 'var(--bg-hover)',
+              color: canSend ? 'var(--accent-foreground)' : 'var(--text-muted)',
+              width: 34,
+              height: 34,
+              boxShadow: canSend ? 'var(--shadow-accent-glow)' : 'none',
+            }}
           >
-            <ArrowUp size={16} />
+            <ArrowUp size={18} strokeWidth={2.5} />
           </button>
         )}
       </div>

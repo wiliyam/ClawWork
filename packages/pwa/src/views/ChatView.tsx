@@ -27,9 +27,9 @@ function ChatTail({ context }: { context?: TailContext }) {
         <StreamingMessage turn={activeTurn} />
       )}
       {processing && !activeTurn && (
-        <div className="flex items-center gap-2 py-3" role="status">
+        <div className="flex items-center gap-2 py-4" role="status">
           <div
-            className="h-2 w-2 animate-pulse rounded-full"
+            className="h-2 w-2 rounded-full animate-typing-dot"
             style={{ backgroundColor: 'var(--accent)' }}
             aria-hidden="true"
           />
@@ -39,7 +39,7 @@ function ChatTail({ context }: { context?: TailContext }) {
         </div>
       )}
       {gatewayStatus === 'connecting' && (
-        <p className="px-3 py-3 type-support" style={{ color: 'var(--text-muted)' }}>
+        <p className="px-3 py-4 type-support" style={{ color: 'var(--text-muted)' }}>
           {t('chat.authorizationPending')}
         </p>
       )}
@@ -103,7 +103,7 @@ export function ChatView() {
         role="main"
         aria-label={t('chat.mainArea')}
       >
-        <p className="text-center type-body" style={{ color: 'var(--text-muted)' }}>
+        <p className="text-center type-body" style={{ color: 'var(--text-muted)', lineHeight: 1.6 }}>
           {t('chat.emptyState')}
         </p>
       </div>

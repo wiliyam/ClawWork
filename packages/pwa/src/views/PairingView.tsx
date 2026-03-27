@@ -81,11 +81,12 @@ export function PairingView({ onPaired }: PairingViewProps) {
             <button
               onClick={() => setScanning(false)}
               aria-label={t('pairing.cancelButton')}
-              className="type-label rounded-lg px-3"
+              className="type-label rounded-xl px-4 transition-colors active:opacity-70"
               style={{
-                color: 'var(--accent)',
-                backgroundColor: 'var(--overlay-scrim)',
-                borderRadius: 8,
+                color: '#ffffff',
+                backgroundColor: 'rgba(0, 0, 0, 0.5)',
+                backdropFilter: 'blur(12px)',
+                WebkitBackdropFilter: 'blur(12px)',
                 minHeight: 44,
                 minWidth: 44,
               }}
@@ -96,7 +97,7 @@ export function PairingView({ onPaired }: PairingViewProps) {
         </div>
         {error && (
           <div
-            className="type-body rounded-lg px-4 py-3"
+            className="type-body rounded-xl px-4 py-3"
             role="alert"
             style={{
               position: 'absolute',
@@ -106,6 +107,9 @@ export function PairingView({ onPaired }: PairingViewProps) {
               zIndex: 10,
               backgroundColor: 'var(--danger-bg)',
               color: 'var(--danger)',
+              border: '1px solid rgba(255, 69, 58, 0.2)',
+              backdropFilter: 'blur(8px)',
+              WebkitBackdropFilter: 'blur(8px)',
             }}
           >
             {error}
@@ -120,41 +124,56 @@ export function PairingView({ onPaired }: PairingViewProps) {
       className="safe-area-top safe-area-bottom flex h-full flex-col items-center justify-center px-8"
       style={{ backgroundColor: 'var(--bg-primary)' }}
     >
-      <img src="/icons/logo.png" alt="ClawWork" className="mb-6 h-20 w-20" />
+      {/* Logo with subtle glow */}
+      <div className="relative mb-8">
+        <div
+          className="absolute inset-0 rounded-full blur-2xl"
+          style={{ backgroundColor: 'var(--glow-accent)', transform: 'scale(2)' }}
+          aria-hidden="true"
+        />
+        <img src="/icons/logo.png" alt="ClawWork" className="relative h-20 w-20" />
+      </div>
+
       <h1 className="type-page-title mb-2" style={{ color: 'var(--text-primary)' }}>
         ClawWork
       </h1>
-      <p className="mb-3 text-center" style={{ color: 'var(--text-secondary)' }}>
+      <p className="mb-2 text-center type-body" style={{ color: 'var(--text-secondary)' }}>
         {t('pairing.subtitle')}
       </p>
-      <p className="type-body mb-8 max-w-sm text-center" style={{ color: 'var(--text-muted)' }}>
+      <p className="type-support mb-10 max-w-xs text-center" style={{ color: 'var(--text-muted)', lineHeight: 1.6 }}>
         {t('pairing.instruction')}
       </p>
 
       {error && (
         <div
-          className="type-body mb-4 w-full max-w-sm rounded-lg px-4 py-3"
-          style={{ backgroundColor: 'var(--danger-bg)', color: 'var(--danger)' }}
+          className="type-body mb-4 w-full max-w-sm rounded-xl px-4 py-3"
+          style={{
+            backgroundColor: 'var(--danger-bg)',
+            color: 'var(--danger)',
+            border: '1px solid rgba(255, 69, 58, 0.15)',
+          }}
           role="alert"
         >
           {error}
         </div>
       )}
 
+      {/* Premium CTA button */}
       <button
         onClick={() => {
           setError(null);
           setScanning(true);
         }}
         aria-label={t('pairing.scanButton')}
-        className="type-section-title flex items-center gap-2 rounded-xl px-8 transition-colors"
+        className="type-section-title flex items-center gap-2.5 rounded-2xl px-10 transition-all duration-200 active:scale-[0.97]"
         style={{
           backgroundColor: 'var(--accent)',
           color: 'var(--accent-foreground)',
-          minHeight: 52,
+          minHeight: 56,
+          boxShadow: 'var(--shadow-accent-glow)',
         }}
       >
-        <ScanLine size={24} />
+        <ScanLine size={22} />
         {t('pairing.scanButton')}
       </button>
     </div>

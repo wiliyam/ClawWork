@@ -6,9 +6,9 @@ import { cn } from '@/lib/utils';
 const buttonVariants = cva(
   [
     'type-label inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-lg',
-    'transition-all duration-150 ease-out',
-    'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ring-accent)]',
-    'disabled:pointer-events-none disabled:opacity-50',
+    'transition-all duration-200 ease-[cubic-bezier(0.2,0,0,1)]',
+    'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ring-accent)] focus-visible:shadow-[var(--shadow-accent-glow)]',
+    'disabled:pointer-events-none disabled:opacity-40',
     '[&_svg]:pointer-events-none [&_svg]:size-[18px] [&_svg]:shrink-0',
   ].join(' '),
   {
@@ -16,33 +16,33 @@ const buttonVariants = cva(
       variant: {
         default: [
           'bg-[var(--accent)] text-[var(--accent-foreground)] font-semibold',
-          'hover:bg-[var(--accent-hover)] hover:shadow-[var(--glow-accent)]',
-          'active:brightness-90 active:scale-[0.98]',
+          'hover:bg-[var(--accent-hover)] hover:shadow-[var(--shadow-accent-glow)]',
+          'active:brightness-90 active:scale-[0.97]',
         ].join(' '),
         soft: [
           'bg-[var(--accent-soft)] text-[var(--accent)] font-medium',
-          'hover:bg-[var(--accent-soft-hover)]',
-          'active:scale-[0.98]',
+          'hover:bg-[var(--accent-soft-hover)] hover:shadow-[0_0_12px_var(--glow-accent)]',
+          'active:scale-[0.97]',
         ].join(' '),
         secondary: [
-          'bg-[var(--bg-tertiary)] text-[var(--text-primary)]',
-          'hover:bg-[var(--bg-hover)] shadow-[var(--shadow-card)]',
-          'active:scale-[0.98]',
+          'bg-[var(--bg-tertiary)] text-[var(--text-primary)] shadow-[var(--shadow-card)]',
+          'hover:bg-[var(--bg-hover)] hover:shadow-[var(--shadow-elevated)]',
+          'active:scale-[0.97]',
         ].join(' '),
         ghost: [
           'text-[var(--text-secondary)]',
           'hover:bg-[var(--bg-hover)] hover:text-[var(--text-primary)]',
-          'active:scale-[0.97]',
+          'active:scale-[0.96]',
         ].join(' '),
         outline: [
           'border border-[var(--border)] bg-transparent text-[var(--text-primary)]',
-          'hover:bg-[var(--bg-hover)] hover:border-[var(--border-accent)]',
-          'active:scale-[0.98]',
+          'hover:bg-[var(--bg-hover)] hover:border-[var(--border-accent)] hover:shadow-[var(--shadow-card)]',
+          'active:scale-[0.97]',
         ].join(' '),
         danger: [
           'bg-[var(--danger-bg)] text-[var(--danger)]',
-          'hover:bg-[var(--danger)]/20',
-          'active:scale-[0.98]',
+          'hover:bg-[var(--danger)]/20 hover:shadow-[0_0_12px_rgba(248,113,113,0.1)]',
+          'active:scale-[0.97]',
         ].join(' '),
         link: 'text-[var(--accent)] underline-offset-4 hover:underline',
       },

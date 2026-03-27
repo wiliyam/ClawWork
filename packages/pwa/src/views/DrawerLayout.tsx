@@ -15,7 +15,7 @@ import { SettingsSheet } from '../components/SettingsSheet';
 import { ensureHydrationReady } from '../stores';
 import { useOverlay } from '../hooks/useOverlay';
 
-const DRAWER_SPRING = { type: 'spring' as const, damping: 28, stiffness: 320 };
+const DRAWER_SPRING = { type: 'spring' as const, damping: 30, stiffness: 350 };
 const INSTANT = { duration: 0 };
 
 interface DrawerLayoutProps {
@@ -67,24 +67,25 @@ export function DrawerLayout({ onSignedOut }: DrawerLayoutProps) {
       <div className="flex h-full flex-col" style={{ backgroundColor: 'var(--bg-primary)' }}>
         <div className="safe-area-top" />
 
-        <header className="flex shrink-0 items-center gap-2 px-3 py-2">
+        {/* Glassmorphism header */}
+        <header className="surface-glass safe-area-top relative z-10 flex shrink-0 items-center gap-1 px-2 py-1.5">
           <button
             onClick={() => setDrawerOpen(true)}
             aria-label={t('drawer.menuButton')}
-            className="rounded-lg p-1.5 transition-colors"
+            className="flex items-center justify-center rounded-xl p-2 transition-colors active:bg-[var(--state-hover)]"
             style={{ color: 'var(--text-secondary)', minHeight: 44, minWidth: 44 }}
           >
-            <Menu size={22} />
+            <Menu size={22} strokeWidth={1.8} />
           </button>
           <button
             onClick={() => setAgentSelectorOpen(true)}
-            className="flex flex-1 items-center gap-1 truncate"
+            className="flex flex-1 items-center gap-1 truncate rounded-lg px-1 py-1"
             aria-label={t('agents.selectTitle')}
           >
             <span className="type-label truncate" style={{ color: 'var(--text-primary)' }}>
               {activeTask?.title || (pendingNewTask ? t('tasks.newTask') : t('app.name'))}
             </span>
-            <ChevronDown size={16} style={{ color: 'var(--text-muted)' }} aria-hidden="true" />
+            <ChevronDown size={14} style={{ color: 'var(--text-muted)' }} aria-hidden="true" />
           </button>
           <GatewayStatusCompact onTap={() => setDebugLogOpen(true)} />
         </header>
@@ -93,10 +94,11 @@ export function DrawerLayout({ onSignedOut }: DrawerLayoutProps) {
           <ChatView />
         </main>
 
+        {/* Edge swipe to open drawer */}
         {!drawerOpen && (
           <div
             className="fixed inset-y-0 left-0 z-30"
-            style={{ width: 12 }}
+            style={{ width: 14 }}
             onTouchStart={(e) => {
               edgeTouchRef.current = e.touches[0]!.clientX;
             }}
@@ -140,20 +142,29 @@ export function DrawerLayout({ onSignedOut }: DrawerLayoutProps) {
                 transition={drawerTransition}
                 drag="x"
                 dragConstraints={{ right: 0 }}
-                dragElastic={0.1}
+                dragElastic={0.08}
                 onDragEnd={(_e, info) => {
                   if (info.offset.x < -80 || info.velocity.x < -300) closeDrawer();
                 }}
                 className="fixed inset-y-0 left-0 z-50 flex w-80 flex-col outline-none"
-                style={{ backgroundColor: 'var(--bg-secondary)', maxWidth: '80vw' }}
+                style={{
+                  backgroundColor: 'var(--bg-secondary)',
+                  maxWidth: '82vw',
+                  boxShadow: 'var(--shadow-floating)',
+                }}
               >
                 <div className="safe-area-top" />
+
+                {/* Drawer header with search + new task */}
                 <div className="flex items-center gap-2 px-4 py-3">
                   <div
-                    className="flex flex-1 items-center gap-2 rounded-lg px-3 py-2"
-                    style={{ backgroundColor: 'var(--bg-tertiary)' }}
+                    className="flex flex-1 items-center gap-2.5 rounded-xl px-3.5 py-2.5 transition-colors"
+                    style={{
+                      backgroundColor: 'var(--bg-tertiary)',
+                      border: '1px solid var(--border-subtle)',
+                    }}
                   >
-                    <Search size={16} style={{ color: 'var(--text-muted)' }} aria-hidden="true" />
+                    <Search size={15} style={{ color: 'var(--text-muted)' }} aria-hidden="true" />
                     <span className="type-body" style={{ color: 'var(--text-muted)' }}>
                       {t('drawer.search')}
                     </span>
@@ -161,10 +172,10 @@ export function DrawerLayout({ onSignedOut }: DrawerLayoutProps) {
                   <button
                     onClick={handleNewTask}
                     aria-label={t('drawer.newTaskButton')}
-                    className="flex shrink-0 items-center justify-center rounded-lg transition-colors"
+                    className="flex shrink-0 items-center justify-center rounded-xl transition-all duration-150 active:scale-90"
                     style={{ color: 'var(--accent)', minHeight: 44, minWidth: 44 }}
                   >
-                    <SquarePen size={20} />
+                    <SquarePen size={20} strokeWidth={1.8} />
                   </button>
                 </div>
 
@@ -172,7 +183,8 @@ export function DrawerLayout({ onSignedOut }: DrawerLayoutProps) {
                   <TaskList onSelect={closeDrawer} />
                 </div>
 
-                <div className="px-4 py-3">
+                {/* Drawer footer */}
+                <div className="px-4 py-3" style={{ borderTop: '1px solid var(--border-subtle)' }}>
                   <GatewayStatus />
                   <button
                     onClick={() => {
@@ -180,19 +192,19 @@ export function DrawerLayout({ onSignedOut }: DrawerLayoutProps) {
                       closeDrawer();
                     }}
                     aria-label={t('drawer.settings')}
-                    className="mt-2 flex w-full items-center gap-2 rounded-lg px-2 py-1.5 type-body transition-colors"
+                    className="mt-1 flex w-full items-center gap-3 rounded-xl px-3 py-2.5 type-body transition-colors active:bg-[var(--state-hover)]"
                     style={{ color: 'var(--text-secondary)', minHeight: 44 }}
                   >
-                    <Settings size={16} aria-hidden="true" />
+                    <Settings size={17} strokeWidth={1.8} aria-hidden="true" />
                     {t('drawer.settings')}
                   </button>
                   <button
                     onClick={handleSignOut}
                     aria-label={t('drawer.signOut')}
-                    className="mt-2 flex w-full items-center gap-2 rounded-lg px-2 py-1.5 type-body transition-colors"
+                    className="mt-0.5 flex w-full items-center gap-3 rounded-xl px-3 py-2.5 type-body transition-colors active:bg-[var(--danger-bg)]"
                     style={{ color: 'var(--danger)', minHeight: 44 }}
                   >
-                    <LogOut size={16} aria-hidden="true" />
+                    <LogOut size={17} strokeWidth={1.8} aria-hidden="true" />
                     {t('drawer.signOut')}
                   </button>
                 </div>
@@ -236,12 +248,18 @@ function GatewayStatusCompact({ onTap }: { onTap?: () => void }) {
   return (
     <button
       onClick={onTap}
-      className="flex items-center justify-center rounded-lg p-2 transition-colors"
+      className="flex items-center justify-center rounded-xl p-2 transition-colors"
       style={{ minHeight: 44, minWidth: 44 }}
       aria-label={`${label} — tap for log`}
       role="status"
     >
-      <div className="h-2.5 w-2.5 rounded-full" style={{ backgroundColor: color }} />
+      <div
+        className="h-2 w-2 rounded-full"
+        style={{
+          backgroundColor: color,
+          boxShadow: allConnected ? '0 0 6px var(--accent)' : 'none',
+        }}
+      />
     </button>
   );
 }

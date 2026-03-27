@@ -39,39 +39,51 @@ export function ToolCallCard({ toolCall }: ToolCallCardProps) {
   const statusColor = getStatusColor(toolCall.status);
 
   return (
-    <div className="rounded-xl" style={{ backgroundColor: 'var(--bg-secondary)' }}>
+    <div
+      className="rounded-xl transition-colors"
+      style={{
+        backgroundColor: 'var(--bg-tertiary)',
+        border: '1px solid var(--border-subtle)',
+      }}
+    >
       <button
         onClick={() => setExpanded(!expanded)}
         aria-expanded={expanded}
         aria-label={`${toolCall.name} - ${toolCall.status}`}
-        className="flex w-full items-center gap-2 px-3 text-left"
+        className="flex w-full items-center gap-2.5 px-3.5 text-left transition-colors"
         style={{ minHeight: 44 }}
       >
-        <Wrench size={14} style={{ color: 'var(--text-muted)' }} aria-hidden="true" />
+        <Wrench size={13} style={{ color: 'var(--text-muted)' }} aria-hidden="true" />
         <span className="type-label flex-1 truncate" style={{ color: 'var(--text-secondary)' }}>
           {toolCall.name}
         </span>
         <StatusIcon
-          size={14}
+          size={13}
           style={{ color: statusColor }}
           className={toolCall.status === 'running' ? 'animate-spin' : ''}
           aria-hidden="true"
         />
         {expanded ? (
-          <ChevronDown size={14} style={{ color: 'var(--text-muted)' }} aria-hidden="true" />
+          <ChevronDown size={13} style={{ color: 'var(--text-muted)' }} aria-hidden="true" />
         ) : (
-          <ChevronRight size={14} style={{ color: 'var(--text-muted)' }} aria-hidden="true" />
+          <ChevronRight size={13} style={{ color: 'var(--text-muted)' }} aria-hidden="true" />
         )}
       </button>
       {expanded && (
-        <div className="px-3 py-2">
+        <div className="px-3.5 pb-3 pt-1" style={{ borderTop: '1px solid var(--border-subtle)' }}>
           {toolCall.args && (
-            <pre className="type-code-inline overflow-x-auto" style={{ color: 'var(--text-muted)' }}>
+            <pre
+              className="type-code-inline overflow-x-auto rounded-lg p-2"
+              style={{ color: 'var(--text-muted)', backgroundColor: 'var(--bg-primary)' }}
+            >
               {JSON.stringify(toolCall.args, null, 2)}
             </pre>
           )}
           {toolCall.result && (
-            <pre className="type-code-inline mt-1 overflow-x-auto" style={{ color: 'var(--text-secondary)' }}>
+            <pre
+              className="type-code-inline mt-1.5 overflow-x-auto rounded-lg p-2"
+              style={{ color: 'var(--text-secondary)', backgroundColor: 'var(--bg-primary)' }}
+            >
               {toolCall.result.length > RESULT_TRUNCATE_LIMIT
                 ? toolCall.result.slice(0, RESULT_TRUNCATE_LIMIT) + '\u2026'
                 : toolCall.result}

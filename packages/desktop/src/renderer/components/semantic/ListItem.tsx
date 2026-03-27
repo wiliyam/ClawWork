@@ -29,8 +29,10 @@ export default function ListItem({
       onClick={onClick}
       className={cn(
         'flex min-h-[var(--density-list-item-height)] w-full items-center gap-3 rounded-lg px-3 py-2 text-left',
-        active ? 'bg-[var(--state-selected)] text-[var(--text-primary)]' : 'text-[var(--text-secondary)]',
-        onClick && 'transition-colors hover:bg-[var(--state-hover)]',
+        active
+          ? 'bg-[var(--state-selected)] text-[var(--text-primary)] shadow-[inset_0_0_0_1px_var(--border-accent)]'
+          : 'text-[var(--text-secondary)]',
+        onClick && 'transition-all duration-150 hover:bg-[var(--state-hover)]',
         className,
       )}
     >

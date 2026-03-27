@@ -48,42 +48,52 @@ export function SettingsSheet({ open, onClose, onSignOut }: SettingsSheetProps) 
   return (
     <BottomSheet open={open} onClose={onClose} maxHeight="70vh" ariaLabel={t('drawer.settings')}>
       <div className="overflow-y-auto px-4 pb-4" style={{ touchAction: 'pan-y' }}>
-        <h2 className="type-label py-3" style={{ color: 'var(--text-primary)' }}>
+        <h2 className="type-section-title py-3" style={{ color: 'var(--text-primary)' }}>
           {t('drawer.settings')}
         </h2>
 
+        {/* Theme toggle */}
         <button
           onClick={toggleTheme}
-          className="flex w-full items-center gap-3 rounded-xl px-3 py-3 transition-colors"
+          className="flex w-full items-center gap-3 rounded-xl px-3.5 py-3.5 transition-colors active:bg-[var(--state-hover)]"
           style={{ color: 'var(--text-primary)' }}
         >
-          {isDark ? <Moon size={18} /> : <Sun size={18} />}
+          {isDark ? <Moon size={18} strokeWidth={1.8} /> : <Sun size={18} strokeWidth={1.8} />}
           <span className="flex-1 text-left type-body">
             {isDark ? t('settings.darkMode') : t('settings.lightMode')}
           </span>
-          <span className="type-support" style={{ color: 'var(--text-muted)' }}>
-            {isDark ? '🌙' : '☀️'}
-          </span>
+          <div
+            className="rounded-full px-2 py-0.5 type-support"
+            style={{
+              backgroundColor: 'var(--bg-tertiary)',
+              color: 'var(--text-muted)',
+            }}
+          >
+            {isDark ? 'Dark' : 'Light'}
+          </div>
         </button>
 
-        <div className="mt-1">
-          <div className="flex items-center gap-3 px-3 py-3">
-            <Globe size={18} style={{ color: 'var(--text-primary)' }} />
+        {/* Language selector */}
+        <div className="mt-2">
+          <div className="flex items-center gap-3 px-3.5 py-3">
+            <Globe size={18} strokeWidth={1.8} style={{ color: 'var(--text-primary)' }} />
             <span className="type-body" style={{ color: 'var(--text-primary)' }}>
               {t('settings.language')}
             </span>
           </div>
-          <div className="grid grid-cols-2 gap-1 px-1">
+          <div className="grid grid-cols-2 gap-1.5 px-1">
             {(SUPPORTED_LANGUAGE_CODES as readonly string[]).map((code) => {
               const active = i18n.resolvedLanguage === code;
               return (
                 <button
                   key={code}
                   onClick={() => changeLanguage(code)}
-                  className="rounded-lg px-3 py-2 text-left type-support transition-colors"
+                  className="rounded-xl px-3.5 py-2.5 text-left type-support transition-all duration-150 active:scale-[0.97]"
                   style={{
-                    backgroundColor: active ? 'var(--bg-hover)' : 'transparent',
-                    color: active ? 'var(--text-primary)' : 'var(--text-secondary)',
+                    backgroundColor: active ? 'var(--state-selected)' : 'transparent',
+                    color: active ? 'var(--accent)' : 'var(--text-secondary)',
+                    fontWeight: active ? 600 : 400,
+                    border: active ? '1px solid var(--border-accent)' : '1px solid transparent',
                   }}
                 >
                   {LANGUAGE_LABELS[code] ?? code}
@@ -93,13 +103,14 @@ export function SettingsSheet({ open, onClose, onSignOut }: SettingsSheetProps) 
           </div>
         </div>
 
-        <div className="mt-4" style={{ borderTop: '1px solid var(--border)', paddingTop: 12 }}>
+        {/* Sign out */}
+        <div className="mt-4" style={{ borderTop: '1px solid var(--border-subtle)', paddingTop: 12 }}>
           <button
             onClick={onSignOut}
-            className="flex w-full items-center gap-3 rounded-xl px-3 py-3 transition-colors"
+            className="flex w-full items-center gap-3 rounded-xl px-3.5 py-3.5 transition-colors active:bg-[var(--danger-bg)]"
             style={{ color: 'var(--danger)' }}
           >
-            <LogOut size={18} />
+            <LogOut size={18} strokeWidth={1.8} />
             <span className="type-body">{t('drawer.signOut')}</span>
           </button>
         </div>

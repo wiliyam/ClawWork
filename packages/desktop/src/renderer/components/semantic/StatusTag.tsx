@@ -18,7 +18,13 @@ interface StatusTagProps {
 
 export default function StatusTag({ tone, children, className }: StatusTagProps) {
   return (
-    <span className={cn('type-badge inline-flex items-center rounded px-1.5 py-0.5', STATUS_CLASS[tone], className)}>
+    <span
+      className={cn(
+        'type-badge inline-flex items-center rounded-md px-1.5 py-0.5 ring-1 ring-inset ring-current/10',
+        STATUS_CLASS[tone],
+        className,
+      )}
+    >
       {children}
     </span>
   );
