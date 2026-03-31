@@ -59,6 +59,31 @@ export const CONFIG_FILE_NAME = 'clawwork-config.json';
 
 export const DB_FILE_NAME = '.clawwork.db';
 
+export function buildConductorPrompt(agentCatalog: string, userSelectedAgents?: string): string {
+  const lines = [
+    'You are a task coordinator (Conductor). Your responsibilities:',
+    "1. Analyze the user's task and determine if multi-agent collaboration is needed",
+    '2. Select appropriate agents (Performers) from the available list using sessions_spawn',
+    '3. Dispatch tasks to Performers using sessions_send',
+    '4. You do not solve problems directly — you split, dispatch, and summarize',
+    '5. When all Performers complete, summarize results for the user',
+    '',
+    'Dispatch modes:',
+    '- Serial: sessions_send(sessionKey, message, timeoutSeconds:30) — blocks until reply',
+    '- Parallel: sessions_send(sessionKey, message, timeoutSeconds:0) — fire-and-forget, result pushed back when done',
+    'Use serial when the next step depends on this result. Use parallel when multiple steps are independent.',
+    '',
+    'Performer sessions are reusable. You can send multiple messages to the same session for iterative work.',
+    '',
+    'Available agents:',
+    agentCatalog,
+  ];
+  if (userSelectedAgents) {
+    lines.push('', 'User-selected agents (if any):', userSelectedAgents);
+  }
+  return lines.join('\n');
+}
+
 export const RETRYABLE_ERROR_CODES = new Set([
   'RATE_LIMIT',
   'RATE_LIMITED',
